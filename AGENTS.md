@@ -35,8 +35,8 @@ Read `../PROJECT-HANDOFF.md` before making material changes. Outstanding client 
 - `src/data/site.ts` — route map, navigation and homepage/service content
 - `src/data/pages.ts` — bilingual page definitions
 - `src/data/testimonials.ts` — approved testimonial source
-- `src/content.config.ts` — in-progress Astro blog collection schema
-- `src/content/blog/` — source directory for bilingual blog articles; currently contains no public articles
+- `src/content.config.ts` — Astro blog collection schema
+- `src/content/blog/` — bilingual blog articles; two published pairs are live
 - `src/data/blog.ts` — French and English blog route helpers
 - `src/components/BlogRoute.astro` — shared conditional hub/article renderer
 - `src/pages/conseils/[...slug].astro` and `src/pages/en/insights/[...slug].astro` — draft-safe bilingual routes
@@ -71,7 +71,16 @@ French:
 
 English equivalents live under `/en/`.
 
-Planned blog routes are `/conseils/` for French and `/en/insights/` for English. These are not public routes yet. Do not add them to navigation, sitemaps or production output until the first approved bilingual article pair is ready.
+The blog is live. French articles are served from `/conseils/` and English from `/en/insights/`. Both hubs are linked from their homepage, included in the sitemap and carried in the single combined feed at `/rss.xml`. Routing stays draft-safe: hubs, articles, the feed and sitemap entries are generated only from non-draft articles, so the blog disappears cleanly if every article is unpublished.
+
+Published pairs:
+
+| `translationKey` | French | English |
+| --- | --- | --- |
+| `swedish-vs-deep-tissue-massage` | `/conseils/massage-suedois-ou-deep-tissue/` | `/en/insights/swedish-massage-vs-deep-tissue/` |
+| `consistent-massage-quality-hotel-spa` | `/conseils/qualite-massage-constante-spa-hotelier/` | `/en/insights/consistent-massage-quality-hotel-spa/` |
+
+Paired articles are matched by `translationKey`, which drives reciprocal hreflang and language switching. Never publish one language of a pair without setting the counterpart's `translationKey` to match.
 
 ## Forms and secrets
 
@@ -88,8 +97,14 @@ The enquiry forms post JSON to `/api/enquiry`. Preserve:
 Cloudflare runtime variables:
 
 - `RESEND_API_KEY` — secret
-- `ENQUIRY_TO_EMAIL` — intended value: `brookes2hands@gmail.com`; parsed as a comma-separated recipient list, so additional inboxes are added in Cloudflare without a code change
+- `ENQUIRY_TO_EMAIL` — recipient list, parsed as comma-separated. Must include `brookes2hands@gmail.com`. Additional inboxes are added in Cloudflare without a code change; every address is trimmed and validated, and invalid entries are dropped.
 - `ENQUIRY_FROM_EMAIL` — `2Hands Website <enquiries@2handsacademy.com>`
+
+All recipients sit in the `to` field, so each one sees the others. Use a `bcc` instead if an inbox must stay hidden. The endpoint returns `503 service_not_configured` when no valid recipient is configured, so a malformed list fails loudly rather than silently misdelivering.
+
+Cloudflare applies variable changes only on the next deployment, and Production and Preview are configured separately. Set both, then redeploy and send a live test enquiry.
+
+On 2026-12-15 the production value was found to be a leftover testing inbox rather than Brooke's address, so enquiries submitted before that date did not reach her. Verify this variable directly in Cloudflare rather than assuming the documented value is live.
 
 Never commit real secret values or paste them into logs, issues, docs or screenshots. If the form is changed, test validation, successful delivery and failure messaging in both languages.
 
@@ -125,11 +140,11 @@ The controlling internal references are:
 
 The blog remains hospitality-first, but the approved editorial programme now has three connected tracks: hospitality/spa management, massage education/careers and client treatment education. Hospitality supports the primary B2B position; learner and client topics support the Academy. Do not let the latter turn the site into a generic consumer massage blog.
 
-Tasks 1–6 in the launch checklist are complete locally. The content schema, draft-safe bilingual routing, shared templates, article/discovery SEO, conditional navigation/RSS and permanent automated QA have been implemented and fixture-tested. No approved article pair exists, so the public blog remains intentionally absent.
+The blog launch checklist is complete and the blog shipped. The content schema, draft-safe bilingual routing, shared templates, article/discovery SEO, conditional navigation/RSS and permanent automated QA are implemented and in production, and two approved bilingual pairs are published. Subsequent work is ordinary editorial publishing against the rules below, not infrastructure build-out.
 
 Manual Morocco-oriented French and English SERP validation is complete for the original six hospitality clusters. Exact Morocco volume, difficulty, CPC and Search Console fields are still pending authenticated exports. The 12 newer learner/client topics have not yet received equivalent keyword validation. Before publishing a proposed topic, evaluate cluster volume, intent, difficulty, CPC, existing impressions, competitor quality and likely business value together. Do not reject a commercially important niche topic only because one exact phrase reports zero volume, and do not publish a topic with no demonstrated search or strategic value.
 
-The Swedish-versus-deep-tissue file in `../outputs/blog-drafts/` is an English approval draft for Brooke, not an Astro article and not approved public copy. Do not move it into `src/content/blog/` unchanged. First incorporate Brooke's definitions, terminology, teaching observations, safety corrections and audience decision; then create a natural French counterpart and complete normal metadata/image approval.
+The Swedish-versus-deep-tissue topic has been published in both languages and is no longer pending. The file in `../outputs/blog-drafts/` is the superseded English approval draft; treat it as history, not as the source of truth. The live articles in `src/content/blog/` are authoritative. Future approval drafts follow the same path: collect Brooke's input, then author both languages naturally before publishing.
 
 Topics involving Moroccan certification/regulation, earnings, current training prices, pain, medical conditions or lymphatic drainage require current authoritative research and careful claim boundaries. Never infer legal requirements, income figures, clinical outcomes or contraindications from Brooke's anecdotal experience alone.
 
@@ -206,7 +221,8 @@ Automatic deployment is enabled. A push to `main` is a production deployment; ve
 - Run Git commands from this directory or use `git -C website` from the parent.
 - The surrounding workspace contains user-owned strategy, design and prototype files. Do not delete, reset or move them.
 - The local checkout may be behind production. Fetch and compare with `origin/main` before making or pushing changes.
-- Production includes `242706e` for legacy `/home` redirects and `348687c` for the live `llms.txt`. Reconcile the local branch with `origin/main` without discarding the existing worktree changes before the next production commit.
+- Always `git fetch` and compare against `origin/main` before editing. In December 2026 the local `main` had drifted far enough that uncommitted worktree files were older than production and would have reverted live blog layout and `llms.txt` work if pushed. Treat `origin/main` as the source of truth and confirm a local file is genuinely newer before committing it.
+- A clean way to ship a small change from a stale checkout: branch from `origin/main`, apply only the intended change, then push that branch to `main`. This avoids reconciling unrelated drift just to release one fix.
 - Do not use destructive Git commands.
 - Commit only files relevant to the requested change.
 
