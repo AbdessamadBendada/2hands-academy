@@ -21,7 +21,7 @@ For Cloudflare Pages, use the repository root as the project root, `npm run buil
 The enquiry forms are handled by the Cloudflare Pages Function at `/api/enquiry`. Add these variables under **Workers & Pages → 2Hands project → Settings → Variables and Secrets** for both Production and Preview:
 
 - `RESEND_API_KEY` — store as a secret
-- `ENQUIRY_TO_EMAIL` — the inbox that receives website enquiries
+- `ENQUIRY_TO_EMAIL` — the inbox that receives website enquiries. Accepts several comma-separated addresses; every valid address receives the enquiry and each recipient can see the others.
 - `ENQUIRY_FROM_EMAIL` — a Resend-verified sender, such as `2Hands Website <enquiries@your-domain.com>`
 
 Until a custom sending domain is verified in Resend, `ENQUIRY_FROM_EMAIL` can be omitted and the function will use Resend's testing sender.

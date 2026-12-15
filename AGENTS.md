@@ -88,7 +88,7 @@ The enquiry forms post JSON to `/api/enquiry`. Preserve:
 Cloudflare runtime variables:
 
 - `RESEND_API_KEY` — secret
-- `ENQUIRY_TO_EMAIL` — intended value: `brookes2hands@gmail.com`
+- `ENQUIRY_TO_EMAIL` — intended value: `brookes2hands@gmail.com`; parsed as a comma-separated recipient list, so additional inboxes are added in Cloudflare without a code change
 - `ENQUIRY_FROM_EMAIL` — `2Hands Website <enquiries@2handsacademy.com>`
 
 Never commit real secret values or paste them into logs, issues, docs or screenshots. If the form is changed, test validation, successful delivery and failure messaging in both languages.

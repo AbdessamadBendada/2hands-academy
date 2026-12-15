@@ -20,6 +20,11 @@ const escapeHtml = (value) =>
 const isValidEmail = (email) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
 
+const parseRecipients = (value) =>
+  typeof value === 'string'
+    ? value.split(',').map((address) => address.trim()).filter(isValidEmail)
+    : [];
+
 const fieldLabels = {
   role: 'Role',
   property: 'Property',
@@ -55,7 +60,9 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'missing_or_invalid_fields' }, 422);
   }
 
-  if (!env.RESEND_API_KEY || !env.ENQUIRY_TO_EMAIL) {
+  const recipients = parseRecipients(env.ENQUIRY_TO_EMAIL);
+
+  if (!env.RESEND_API_KEY || !recipients.length) {
     return json({ error: 'service_not_configured' }, 503);
   }
 
@@ -117,7 +124,7 @@ export async function onRequestPost({ request, env }) {
     },
     body: JSON.stringify({
       from: env.ENQUIRY_FROM_EMAIL || '2Hands Website <onboarding@resend.dev>',
-      to: [env.ENQUIRY_TO_EMAIL],
+      to: recipients,
       reply_to: email,
       subject,
       html,
