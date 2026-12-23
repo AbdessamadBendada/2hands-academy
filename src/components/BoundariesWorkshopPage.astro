@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { routes, type Language } from '../data/site';
-import teaching from '../assets/images/brooke-teaching-landscape.webp';
+import teaching from '../assets/images/brooke-supervising-draped-treatment.webp';
 import '../styles/boundaries-workshop.css';
 
 interface Props { lang: Language }
@@ -36,7 +36,7 @@ const copy = isEnglish ? {
   closingLabel: 'Bring the conversation to your team',
   closingHeading: 'Discuss an on-site workshop with Brooke.',
   closing: 'Share your property, team and preferred timing. Brooke can discuss the workshop with you directly.',
-  imageAlt: 'Brooke Wescott teaching massage practitioners',
+  imageAlt: 'Brooke Wescott guiding a massage practitioner through a treatment on a correctly draped client',
   subject: 'Professional boundaries workshop enquiry',
   body: 'Hello Brooke,\n\nI would like to discuss the complimentary professional boundaries workshop for our spa or wellness team.\n\nProperty:\nLocation:\nTeam size:\nPreferred timing:\n\nThank you,',
 } : {
@@ -67,7 +67,7 @@ const copy = isEnglish ? {
   closingLabel: 'Ouvrir la discussion avec votre équipe',
   closingHeading: 'Échangez avec Brooke au sujet d’un atelier sur site.',
   closing: 'Précisez votre établissement, votre équipe et la période souhaitée. Brooke pourra échanger directement avec vous sur l’atelier.',
-  imageAlt: 'Brooke Wescott pendant une formation de praticiens en massage',
+  imageAlt: 'Brooke Wescott accompagnant une praticienne pendant un soin sur une cliente correctement drapée',
   subject: 'Demande concernant l’atelier sur les limites professionnelles',
   body: 'Bonjour Brooke,\n\nJe souhaiterais échanger au sujet de l’atelier offert sur les limites professionnelles pour notre équipe spa ou bien-être.\n\nÉtablissement :\nVille :\nTaille de l’équipe :\nPériode souhaitée :\n\nMerci,',
 };
