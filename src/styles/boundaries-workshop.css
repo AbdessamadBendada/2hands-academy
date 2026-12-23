@@ -4,6 +4,17 @@
 .workshop-lead { max-width: 610px; margin: 28px 0; color: var(--ink-soft); font-size: clamp(1.05rem, 1.4vw, 1.24rem); line-height: 1.7; }
 .workshop-hero-image { height: min(680px, 65vw); min-height: 440px; overflow: hidden; border-radius: 28px; }
 .workshop-hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+.workshop-slider { position: relative; height: min(680px, 65vw); min-height: 440px; overflow: hidden; border-radius: 28px; }
+.workshop-slider-track { position: relative; width: 100%; height: 100%; }
+.workshop-slide { position: absolute; inset: 0; z-index: 0; margin: 0; opacity: 0; transition: opacity 1400ms linear; }
+.workshop-slide[data-leaving] { z-index: 1; opacity: 1; transition: none; }
+.workshop-slide[data-active] { z-index: 2; opacity: 1; }
+.workshop-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-slide { transition: none; }
+}
 .workshop-facts { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 22px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
 .workshop-facts strong, .workshop-facts span { display: block; }
 .workshop-facts strong { margin-bottom: 5px; color: var(--clay); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; }
@@ -28,6 +39,7 @@
 @media (max-width: 850px) {
   .workshop-hero-grid { grid-template-columns: 1fr; }
   .workshop-hero-image { height: 420px; min-height: 0; }
+  .workshop-slider { height: 420px; min-height: 0; }
   .workshop-intro-grid, .workshop-why-grid { grid-template-columns: 1fr; gap: 14px; }
   .workshop-topic-grid { grid-template-columns: 1fr; }
   .workshop-topic-grid article { min-height: 0; }
@@ -39,6 +51,7 @@
   .workshop-hero-copy h1 { font-size: clamp(2.8rem, 12vw, 3.8rem); }
   .workshop-hero-copy .button, .workshop-closing-grid .button { width: 100%; white-space: normal; }
   .workshop-hero-image { height: 330px; }
+  .workshop-slider { height: 330px; }
   .workshop-facts { grid-template-columns: 1fr; }
   .workshop-intro-grid p, .workshop-why-grid p, .workshop-closing p { font-size: 1rem; }
 }

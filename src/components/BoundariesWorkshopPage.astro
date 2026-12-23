@@ -2,7 +2,14 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { routes, type Language } from '../data/site';
-import teaching from '../assets/images/brooke-supervising-draped-treatment.webp';
+import slide1 from '../assets/images/boundaries-01-draped-leg-treatment.webp';
+import slide2 from '../assets/images/boundaries-02-group-demonstration.webp';
+import slide3 from '../assets/images/boundaries-03-teaching-materials.webp';
+import slide4 from '../assets/images/boundaries-04-explaining-technique.webp';
+import slide5 from '../assets/images/boundaries-05-guiding-hands.webp';
+import slide6 from '../assets/images/boundaries-06-mobilisation-practice.webp';
+
+const slideImages = [slide1, slide2, slide3, slide4, slide5, slide6];
 import '../styles/boundaries-workshop.css';
 
 interface Props { lang: Language }
@@ -14,7 +21,7 @@ const copy = isEnglish ? {
   eyebrow: 'Complimentary on-site workshop',
   heading: 'Boundaries are part of professional massage practice.',
   lead: 'A 45-minute interactive session for spa and wellness teams on the everyday boundaries that protect trust, privacy and professional practice.',
-  request: 'Ask Brooke about the workshop',
+  request: 'Book your complimentary workshop',
   format: '45 minutes',
   formatDetail: 'Interactive · On-site',
   audienceLabel: 'For whom',
@@ -36,7 +43,15 @@ const copy = isEnglish ? {
   closingLabel: 'Bring the conversation to your team',
   closingHeading: 'Discuss an on-site workshop with Brooke.',
   closing: 'Share your property, team and preferred timing. Brooke can discuss the workshop with you directly.',
-  imageAlt: 'Brooke Wescott guiding a massage practitioner through a treatment on a correctly draped client',
+  galleryLabel: 'Photographs from 2Hands workshops and training sessions',
+  slideAlts: [
+    'Brooke Wescott guiding a massage practitioner through a treatment on a correctly draped client',
+    'Brooke Wescott demonstrating a massage technique to a group of trainees around a treatment table',
+    'Brooke Wescott talking through printed course material with two trainees in a training room',
+    'Brooke Wescott explaining a technique to a trainee beside a treatment table',
+    'Brooke Wescott guiding a trainee’s hand position during a back massage',
+    'Brooke Wescott teaching a shoulder mobilisation to two trainees during a practical session',
+  ],
   subject: 'Professional boundaries workshop enquiry',
   body: 'Hello Brooke,\n\nI would like to discuss the complimentary professional boundaries workshop for our spa or wellness team.\n\nProperty:\nLocation:\nTeam size:\nPreferred timing:\n\nThank you,',
 } : {
@@ -45,7 +60,7 @@ const copy = isEnglish ? {
   eyebrow: 'Atelier offert sur site',
   heading: 'Les limites professionnelles font partie du métier du massage.',
   lead: 'Un atelier interactif de 45 minutes pour les équipes spa et bien-être, consacré aux limites qui protègent la confiance, la vie privée et la pratique professionnelle.',
-  request: 'Contacter Brooke au sujet de l’atelier',
+  request: 'Réservez votre atelier offert',
   format: '45 minutes',
   formatDetail: 'Interactif · Sur site',
   audienceLabel: 'Pour qui',
@@ -67,7 +82,15 @@ const copy = isEnglish ? {
   closingLabel: 'Ouvrir la discussion avec votre équipe',
   closingHeading: 'Échangez avec Brooke au sujet d’un atelier sur site.',
   closing: 'Précisez votre établissement, votre équipe et la période souhaitée. Brooke pourra échanger directement avec vous sur l’atelier.',
-  imageAlt: 'Brooke Wescott accompagnant une praticienne pendant un soin sur une cliente correctement drapée',
+  galleryLabel: 'Photographies des ateliers et formations 2Hands',
+  slideAlts: [
+    'Brooke Wescott accompagnant une praticienne pendant un soin sur une cliente correctement drapée',
+    'Brooke Wescott démontrant une technique de massage à un groupe de stagiaires autour d’une table de soin',
+    'Brooke Wescott commentant un support de cours imprimé avec deux stagiaires dans une salle de formation',
+    'Brooke Wescott expliquant une technique à une stagiaire à côté d’une table de soin',
+    'Brooke Wescott guidant la position des mains d’une stagiaire pendant un massage du dos',
+    'Brooke Wescott enseignant une mobilisation de l’épaule à deux stagiaires pendant une séance pratique',
+  ],
   subject: 'Demande concernant l’atelier sur les limites professionnelles',
   body: 'Bonjour Brooke,\n\nJe souhaiterais échanger au sujet de l’atelier offert sur les limites professionnelles pour notre équipe spa ou bien-être.\n\nÉtablissement :\nVille :\nTaille de l’équipe :\nPériode souhaitée :\n\nMerci,',
 };
@@ -88,7 +111,28 @@ const emailHref = `mailto:brookes2hands@gmail.com?subject=${encodeURIComponent(c
             <div><strong>{copy.audienceLabel}</strong><span>{copy.audience}</span></div>
           </div>
         </div>
-        <figure class="workshop-hero-image"><Image src={teaching} alt={copy.imageAlt} widths={[640, 900, 1200]} sizes="(min-width: 850px) 48vw, 100vw" loading="eager" fetchpriority="high" /></figure>
+        <div class="workshop-slider" data-workshop-slider aria-roledescription="carousel" aria-label={copy.galleryLabel}>
+          <div class="workshop-slider-track">
+            {slideImages.map((image, index) => (
+              <figure
+                class="workshop-slide"
+                data-slide
+                aria-roledescription="slide"
+                aria-hidden={index === 0 ? undefined : 'true'}
+                data-active={index === 0 ? '' : undefined}
+              >
+                <Image
+                  src={image}
+                  alt={copy.slideAlts[index]}
+                  widths={[640, 900, 1200]}
+                  sizes="(min-width: 850px) 48vw, 100vw"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : 'auto'}
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
 
@@ -113,3 +157,50 @@ const emailHref = `mailto:brookes2hands@gmail.com?subject=${encodeURIComponent(c
     </div></section>
   </main>
 </BaseLayout>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-workshop-slider]');
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-slide]'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const FADE = 1400;
+
+    const show = (next: number) => {
+      const previous = current;
+      current = (next + slides.length) % slides.length;
+      if (previous === current) return;
+
+      // The outgoing photo stays fully opaque underneath while the incoming one
+      // fades in on top, so the crossfade never dips to show the page behind.
+      const leaving = slides[previous];
+      leaving.setAttribute('data-leaving', '');
+      window.setTimeout(() => leaving.removeAttribute('data-leaving'), FADE);
+
+      slides.forEach((slide, index) => {
+        const active = index === current;
+        slide.toggleAttribute('data-active', active);
+        if (active) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
+    };
+
+    const stop = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+    };
+
+    const start = () => {
+      stop();
+      if (reduceMotion.matches || slides.length < 2) return;
+      timer = setInterval(() => show(current + 1), 4000);
+    };
+
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    reduceMotion.addEventListener('change', start);
+
+    start();
+  }
+</script>
