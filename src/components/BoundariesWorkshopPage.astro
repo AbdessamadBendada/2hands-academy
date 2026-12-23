@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes, type Language } from '../data/site';
+import teaching from '../assets/images/brooke-teaching-landscape.webp';
+import '../styles/boundaries-workshop.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const isEnglish = lang === 'en';
+const copy = isEnglish ? {
+  title: 'Professional Boundaries Workshop for Spa Teams | 2Hands',
+  description: 'A complimentary, 45-minute, interactive, on-site workshop for spa and wellness teams with Brooke Wescott.',
+  eyebrow: 'Complimentary on-site workshop',
+  heading: 'Boundaries are part of professional massage practice.',
+  lead: 'A 45-minute interactive session for spa and wellness teams on the everyday boundaries that protect trust, privacy and professional practice.',
+  request: 'Ask Brooke about the workshop',
+  format: '45 minutes',
+  formatDetail: 'Interactive · On-site',
+  audienceLabel: 'For whom',
+  audience: 'Spa and wellness teams, including therapists, supervisors and management.',
+  aboutLabel: 'The workshop',
+  aboutHeading: 'Small shifts. Stronger boundaries.',
+  about: 'Professional boundaries shape how therapists communicate, respect personal space and respond when a client crosses a line. Brooke introduces these themes in a focused team conversation.',
+  topicsLabel: 'What the session covers',
+  topics: [
+    ['01', 'Professional relationships', 'Understanding boundaries in therapist–client relationships.'],
+    ['02', 'Privacy and personal space', 'Respecting privacy, physical boundaries and each person’s space.'],
+    ['03', 'Inappropriate client behaviour', 'Recognising inappropriate behaviour and discussing how to respond professionally.'],
+  ],
+  whyLabel: 'Why it matters',
+  whyHeading: 'A stronger foundation for the team and the guest.',
+  why: 'Clear boundaries help build trust, protect both therapists and clients, and strengthen the professionalism of massage practice.',
+  facilitator: 'Led by Brooke Wescott, founder of 2Hands, with more than 25 years of international hands-on massage practice.',
+  facilitatorLink: 'About Brooke',
+  closingLabel: 'Bring the conversation to your team',
+  closingHeading: 'Discuss an on-site workshop with Brooke.',
+  closing: 'Share your property, team and preferred timing. Brooke can discuss the workshop with you directly.',
+  imageAlt: 'Brooke Wescott teaching massage practitioners',
+  subject: 'Professional boundaries workshop enquiry',
+  body: 'Hello Brooke,\n\nI would like to discuss the complimentary professional boundaries workshop for our spa or wellness team.\n\nProperty:\nLocation:\nTeam size:\nPreferred timing:\n\nThank you,',
+} : {
+  title: 'Atelier sur les limites professionnelles pour équipes spa | 2Hands',
+  description: 'Atelier offert de 45 minutes, interactif et sur site, pour les équipes spa et bien-être avec Brooke Wescott.',
+  eyebrow: 'Atelier offert sur site',
+  heading: 'Les limites professionnelles font partie du métier du massage.',
+  lead: 'Un atelier interactif de 45 minutes pour les équipes spa et bien-être, consacré aux limites qui protègent la confiance, la vie privée et la pratique professionnelle.',
+  request: 'Contacter Brooke au sujet de l’atelier',
+  format: '45 minutes',
+  formatDetail: 'Interactif · Sur site',
+  audienceLabel: 'Pour qui',
+  audience: 'Les équipes spa et bien-être : praticiens, responsables d’équipe et direction.',
+  aboutLabel: 'L’atelier',
+  aboutHeading: 'De petits ajustements. Des limites plus solides.',
+  about: 'Les limites professionnelles influencent la manière de communiquer, de respecter l’espace personnel et de réagir lorsqu’un client dépasse les bornes. Brooke aborde ces sujets dans un échange ciblé avec l’équipe.',
+  topicsLabel: 'Les thèmes abordés',
+  topics: [
+    ['01', 'Relations professionnelles', 'Comprendre les limites dans la relation entre praticien et client.'],
+    ['02', 'Vie privée et espace personnel', 'Respecter la vie privée, les limites physiques et l’espace de chacun.'],
+    ['03', 'Comportements inappropriés', 'Reconnaître les comportements inappropriés des clients et discuter d’une réponse professionnelle.'],
+  ],
+  whyLabel: 'Pourquoi cet atelier',
+  whyHeading: 'Une base plus solide pour l’équipe et le client.',
+  why: 'Des limites claires contribuent à instaurer la confiance, à protéger les praticiens comme les clients et à renforcer le professionnalisme de la pratique du massage.',
+  facilitator: 'Animé par Brooke Wescott, fondatrice de 2Hands, forte de plus de 25 ans de pratique internationale du massage.',
+  facilitatorLink: 'Découvrir Brooke',
+  closingLabel: 'Ouvrir la discussion avec votre équipe',
+  closingHeading: 'Échangez avec Brooke au sujet d’un atelier sur site.',
+  closing: 'Précisez votre établissement, votre équipe et la période souhaitée. Brooke pourra échanger directement avec vous sur l’atelier.',
+  imageAlt: 'Brooke Wescott pendant une formation de praticiens en massage',
+  subject: 'Demande concernant l’atelier sur les limites professionnelles',
+  body: 'Bonjour Brooke,\n\nJe souhaiterais échanger au sujet de l’atelier offert sur les limites professionnelles pour notre équipe spa ou bien-être.\n\nÉtablissement :\nVille :\nTaille de l’équipe :\nPériode souhaitée :\n\nMerci,',
+};
+const emailHref = `mailto:brookes2hands@gmail.com?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(copy.body)}`;
+---
+
+<BaseLayout title={copy.title} description={copy.description} {lang} enPath={routes.en.boundariesWorkshop} frPath={routes.fr.boundariesWorkshop}>
+  <main id="main-content" class="workshop-page">
+    <section class="workshop-hero">
+      <div class="container workshop-hero-grid">
+        <div class="workshop-hero-copy">
+          <span class="eyebrow">{copy.eyebrow}</span>
+          <h1>{copy.heading}</h1>
+          <p class="workshop-lead">{copy.lead}</p>
+          <a class="button button-primary" href={emailHref}>{copy.request}</a>
+          <div class="workshop-facts" aria-label={copy.audienceLabel}>
+            <div><strong>{copy.format}</strong><span>{copy.formatDetail}</span></div>
+            <div><strong>{copy.audienceLabel}</strong><span>{copy.audience}</span></div>
+          </div>
+        </div>
+        <figure class="workshop-hero-image"><Image src={teaching} alt={copy.imageAlt} widths={[640, 900, 1200]} sizes="(min-width: 850px) 48vw, 100vw" loading="eager" fetchpriority="high" /></figure>
+      </div>
+    </section>
+
+    <section class="workshop-intro"><div class="container workshop-intro-grid">
+      <span class="eyebrow">{copy.aboutLabel}</span>
+      <div><h2>{copy.aboutHeading}</h2><p>{copy.about}</p></div>
+    </div></section>
+
+    <section class="workshop-topics"><div class="container">
+      <span class="eyebrow">{copy.topicsLabel}</span>
+      <div class="workshop-topic-grid">{copy.topics.map(([number, title, detail]) => <article><span>{number}</span><h3>{title}</h3><p>{detail}</p></article>)}</div>
+    </div></section>
+
+    <section class="workshop-why"><div class="container workshop-why-grid">
+      <span class="eyebrow eyebrow-light">{copy.whyLabel}</span>
+      <div><h2>{copy.whyHeading}</h2><p>{copy.why}</p><p class="workshop-facilitator">{copy.facilitator} <a href={routes[lang].about}>{copy.facilitatorLink}</a></p></div>
+    </div></section>
+
+    <section class="workshop-closing"><div class="container workshop-closing-grid">
+      <div><span class="eyebrow">{copy.closingLabel}</span><h2>{copy.closingHeading}</h2><p>{copy.closing}</p></div>
+      <a class="button button-primary" href={emailHref}>{copy.request}</a>
+    </div></section>
+  </main>
+</BaseLayout>
