@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes, type Language } from '../data/site';
+import '../styles/privacy.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const isEnglish = lang === 'en';
+const r = routes[lang];
+
+const copy = isEnglish ? {
+  metaTitle: 'Legal Notice | 2Hands Massage Academy',
+  metaDescription: 'Publisher, hosting and content information for the 2Hands Massage Academy website.',
+  eyebrow: 'Publisher & site information',
+  title: 'Legal Notice',
+  intro: 'This page identifies the business that publishes this website, the company that hosts it and the terms that apply to its content.',
+  updated: 'Last updated: 23 December 2026',
+  sections: [
+    ['1. Site publisher', 'This website is published by 2 HANDS MASSAGE ACADEMY, a massage training and spa performance consultancy based at 49 Rue Jean Jaurès, 6th floor, Apartment 12, Quartier Gauthier, Casablanca, Morocco. The business can be reached by telephone at +212 (0) 6 28 10 52 36 or by email at Brookes2hands@gmail.com.'],
+    ['2. Responsible for content', 'Brooke Wescott, founder of 2Hands, is responsible for the content published on this website. Editorial enquiries, corrections and requests concerning published material should be sent to Brookes2hands@gmail.com.'],
+    ['3. Hosting', 'This website is hosted by Cloudflare, Inc., 101 Townsend Street, San Francisco, California 94107, United States. Cloudflare provides hosting, content delivery and security services for the site.'],
+    ['4. Intellectual property', 'The texts, photographs, illustrations, logos, graphic elements and page layouts on this website are the property of 2 HANDS MASSAGE ACADEMY or are used with the permission of their respective owners. They may not be reproduced, adapted, distributed or reused for commercial purposes without prior written permission. Short quotations are permitted provided the source is identified and a link to the original page is included.'],
+    ['5. Personal data', 'Information submitted through the enquiry forms on this website is handled as described in the privacy policy, which sets out what is collected, why, who receives it, how long it is kept and how to exercise your rights.'],
+    ['6. External links', 'This website may link to third-party websites that 2Hands does not operate or control. These links are provided for convenience and do not imply endorsement. 2Hands is not responsible for the content, availability or privacy practices of external sites.'],
+    ['7. Accuracy of information', 'The service, training and practitioner information on this website is kept up to date as carefully as possible, but it is provided for general information and may change. Details of a specific engagement, training programme or treatment are confirmed directly with 2Hands rather than through this website alone. Please report any error you notice to Brookes2hands@gmail.com.'],
+  ],
+  privacyLinkLabel: 'Read the privacy policy',
+  contactTitle: 'A question about this website?',
+  contactCopy: 'Contact 2Hands directly about published content, permissions or a correction.',
+  contactButton: 'Contact 2Hands',
+} : {
+  metaTitle: 'Mentions légales | 2Hands Massage Academy',
+  metaDescription: 'Éditeur, hébergement et informations relatives au contenu du site 2Hands Massage Academy.',
+  eyebrow: 'Éditeur & informations sur le site',
+  title: 'Mentions légales',
+  intro: 'Cette page identifie la structure qui édite ce site, la société qui l’héberge et les règles applicables à son contenu.',
+  updated: 'Dernière mise à jour : 23 décembre 2026',
+  sections: [
+    ['1. Éditeur du site', 'Ce site est édité par 2 HANDS MASSAGE ACADEMY, structure de formation en massage et de conseil en performance spa, située 49, Rue Jean Jaurès, 6ème étage, Appt 12, Quartier Gauthier, Casablanca, Maroc. Vous pouvez la joindre par téléphone au +212 (0) 6 28 10 52 36 ou par email à l’adresse Brookes2hands@gmail.com.'],
+    ['2. Responsable du contenu', 'Brooke Wescott, fondatrice de 2Hands, est responsable du contenu publié sur ce site. Toute demande éditoriale, correction ou question relative aux contenus publiés peut être adressée à Brookes2hands@gmail.com.'],
+    ['3. Hébergement', 'Ce site est hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, Californie 94107, États-Unis. Cloudflare assure l’hébergement, la diffusion et la sécurité du site.'],
+    ['4. Propriété intellectuelle', 'Les textes, photographies, illustrations, logos, éléments graphiques et mises en page de ce site sont la propriété de 2 HANDS MASSAGE ACADEMY ou sont utilisés avec l’autorisation de leurs titulaires respectifs. Ils ne peuvent être reproduits, adaptés, diffusés ou réutilisés à des fins commerciales sans autorisation écrite préalable. De courtes citations sont admises à condition d’indiquer la source et d’inclure un lien vers la page d’origine.'],
+    ['5. Données personnelles', 'Les informations transmises via les formulaires de ce site sont traitées dans les conditions décrites par la politique de confidentialité, qui précise les données collectées, leurs finalités, leurs destinataires, leur durée de conservation et les modalités d’exercice de vos droits.'],
+    ['6. Liens externes', 'Ce site peut renvoyer vers des sites tiers que 2Hands n’exploite ni ne contrôle. Ces liens sont proposés à titre pratique et ne constituent pas une approbation de leur contenu. 2Hands ne saurait être tenue responsable du contenu, de la disponibilité ou des pratiques de confidentialité des sites externes.'],
+    ['7. Exactitude des informations', 'Les informations relatives aux services, aux formations et à la praticienne sont tenues à jour avec le plus grand soin, mais elles sont fournies à titre indicatif et peuvent évoluer. Les éléments propres à une intervention, à un programme de formation ou à un soin sont confirmés directement avec 2Hands et non sur la seule base de ce site. Toute erreur constatée peut être signalée à Brookes2hands@gmail.com.'],
+  ],
+  privacyLinkLabel: 'Consulter la politique de confidentialité',
+  contactTitle: 'Une question sur ce site ?',
+  contactCopy: 'Contactez directement 2Hands pour toute question sur les contenus publiés, une autorisation ou une correction.',
+  contactButton: 'Contacter 2Hands',
+};
+---
+
+<BaseLayout title={copy.metaTitle} description={copy.metaDescription} {lang} enPath={routes.en.legal} frPath={routes.fr.legal}>
+  <main id="main-content" class="privacy-page">
+    <section class="privacy-hero">
+      <div class="container privacy-hero-inner assessment-hero-copy">
+        <span class="eyebrow">{copy.eyebrow}</span>
+        <h1>{copy.title}</h1>
+        <p>{copy.intro}</p>
+        <small>{copy.updated}</small>
+      </div>
+    </section>
+    <section class="privacy-content">
+      <div class="container privacy-layout">
+        <aside aria-label={isEnglish ? 'Business contact details' : 'Coordonnées de l’entreprise'}>
+          <strong>2 HANDS MASSAGE ACADEMY</strong>
+          <address>
+            49, Rue Jean Jaurès<br />
+            6ème étage, Appt 12<br />
+            Quartier Gauthier, Casablanca<br />
+            Maroc
+          </address>
+          <a href="tel:+212628105236">+212 (0) 6 28 10 52 36</a>
+          <a href="mailto:Brookes2hands@gmail.com">Brookes2hands@gmail.com</a>
+          <a href={r.privacy}>{copy.privacyLinkLabel}</a>
+        </aside>
+        <div class="privacy-sections">
+          {copy.sections.map(([title, text]) => <section><h2>{title}</h2><p>{text}</p></section>)}
+        </div>
+      </div>
+    </section>
+    <section class="privacy-contact">
+      <div class="container privacy-contact-inner">
+        <div><h2>{copy.contactTitle}</h2><p>{copy.contactCopy}</p></div>
+        <a class="button button-primary" href={r.contact}>{copy.contactButton}</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -13,6 +13,7 @@ export const routes = {
     academy: '/en/academy/',
     contact: '/en/contact/',
     privacy: '/en/privacy-policy/',
+    legal: '/en/legal-notice/',
     boundariesWorkshop: '/en/workshops/professional-boundaries/',
   },
   fr: {
@@ -27,6 +28,7 @@ export const routes = {
     academy: '/formations/',
     contact: '/contact/',
     privacy: '/politique-confidentialite/',
+    legal: '/mentions-legales/',
     boundariesWorkshop: '/atelier/limites-professionnelles/',
   },
 } as const;
