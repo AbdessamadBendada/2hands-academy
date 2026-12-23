@@ -7,13 +7,23 @@
 
 .workshop-slider { position: relative; height: min(680px, 65vw); min-height: 440px; overflow: hidden; border-radius: 28px; }
 .workshop-slider-track { position: relative; width: 100%; height: 100%; }
-.workshop-slide { position: absolute; inset: 0; z-index: 0; margin: 0; opacity: 0; transition: opacity 1400ms linear; }
+.workshop-slide { position: absolute; inset: 0; z-index: 0; margin: 0; opacity: 0; transition: opacity 1000ms linear; }
 .workshop-slide[data-leaving] { z-index: 1; opacity: 1; transition: none; }
 .workshop-slide[data-active] { z-index: 2; opacity: 1; }
 .workshop-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .workshop-slide { transition: none; }
+}
+
+/* Desktop: hold the whole hero inside the first screen and centre it there,
+   so the slider and the facts row never fall below the fold. */
+@media (min-width: 851px) {
+  .workshop-hero { display: grid; align-content: center; min-height: calc(100vh - 112px); min-height: calc(100svh - 112px); padding: clamp(32px, 3.5vw, 64px) 0; }
+  .workshop-hero-copy h1 { font-size: clamp(2.9rem, 3.5vw, 4.5rem); }
+  .workshop-lead { margin: clamp(18px, 2.2vh, 28px) 0; }
+  .workshop-facts { margin-top: clamp(24px, 3.4vh, 48px); }
+  .workshop-slider, .workshop-hero-image { height: min(680px, calc(100vh - 300px)); height: min(680px, calc(100svh - 300px)); min-height: 360px; }
 }
 .workshop-facts { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 22px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
 .workshop-facts strong, .workshop-facts span { display: block; }
