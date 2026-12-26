@@ -88,7 +88,6 @@
   line-height: 1.55;
   backdrop-filter: blur(8px);
 }
-.home-title-mobile,
 .home-hero-meta-mobile { display: none; }
 
 .home-proof-strip { padding: 46px 0; border-bottom: 1px solid var(--line); background: var(--paper); }
@@ -349,9 +348,7 @@
   .homepage .button { min-height: 52px; padding: 14px 18px; font-size: 10px; letter-spacing: 0.085em; }
   .homepage .text-link { gap: 10px; font-size: 10px; letter-spacing: 0.07em; }
 
-  .home-title-desktop,
   .home-hero-meta-desktop { display: none; }
-  .home-title-mobile { display: inline; }
   .home-hero-meta-mobile { display: grid; }
 
   .home-hero-grid { gap: 0; }

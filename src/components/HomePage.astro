@@ -24,8 +24,7 @@ const copy = isEnglish ? {
   metaTitle: 'Spa Consulting, Assessment & Training in Morocco | 2Hands',
   metaDescription: '2Hands helps hotels, resorts, riads and spas elevate treatment quality through assessment, team development and distinctive wellness experiences.',
   heroEyebrow: 'Spa consulting, assessment and training in Morocco',
-  heroTitle: 'Elevating massage standards. Strengthening hospitality excellence.',
-  mobileHeroTitle: 'Elevating massage standards for exceptional hospitality.',
+  heroTitle: 'Elevating massage standards for exceptional hospitality.',
   heroLead: '2Hands helps hotels, resorts, riads and spas assess their teams, refine their treatments and create more consistent, professional and memorable guest experiences.',
   heroPrimary: 'Explore hospitality solutions',
   heroSecondary: 'Discuss your property',
@@ -94,8 +93,7 @@ const copy = isEnglish ? {
   metaTitle: 'Conseil, diagnostic et formation spa au Maroc | 2Hands',
   metaDescription: '2Hands accompagne les hôtels, resorts, riads et spas dans l’évaluation des équipes, la formation et la création d’expériences de soin distinctives.',
   heroEyebrow: 'Conseil, évaluation et formation spa au Maroc',
-  heroTitle: 'Élever les standards du massage. Renforcer l’excellence de l’hospitalité.',
-  mobileHeroTitle: 'Élever les standards du massage au service d’une hospitalité d’exception.',
+  heroTitle: 'Élever les standards du massage au service d’une hospitalité d’exception.',
   heroLead: '2Hands accompagne les hôtels, resorts, riads et spas dans l’évaluation de leurs équipes, le perfectionnement des soins et la création d’expériences plus cohérentes, professionnelles et mémorables.',
   heroPrimary: 'Découvrir les solutions hôtelières',
   heroSecondary: 'Parler de votre établissement',
@@ -169,7 +167,7 @@ const copy = isEnglish ? {
       <div class="container home-hero-grid">
         <div class="home-hero-copy">
           <span class="eyebrow">{copy.heroEyebrow}</span>
-          <h1><span class="home-title-desktop">{copy.heroTitle}</span><span class="home-title-mobile">{copy.mobileHeroTitle}</span></h1>
+          <h1>{copy.heroTitle}</h1>
           <p class="home-hero-lead">{copy.heroLead}</p>
           <div class="home-hero-actions"><a class="button button-primary" href={r.services}>{copy.heroPrimary}</a><a class="button button-outline" href={r.contact}>{copy.heroSecondary}</a></div>
           <div class="home-hero-meta home-hero-meta-desktop">{copy.heroMeta.map(([one, two]) => <span>{one}<br />{two}</span>)}</div>
