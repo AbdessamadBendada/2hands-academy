@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BlogRoute from '../../../components/BlogRoute.astro';
+import { getPublishedBlogEntries } from '../../../data/blog';
+
+export async function getStaticPaths() {
+  if (import.meta.env.PROD && process.env.CF_PAGES_BRANCH !== 'brooke-article-review') return [];
+
+  const entries = await getCollection('blog');
+  const pair = entries.filter((entry) => entry.data.translationKey === 'massage-excellence-hotel-spas');
+  const fr = pair.find((entry) => entry.data.language === 'fr');
+  const en = pair.find((entry) => entry.data.language === 'en');
+  if (!fr || !en) return [];
+
+  return [
+    { params: { lang: 'french' }, props: { language: 'fr' as const, entry: fr, translation: en, posts: getPublishedBlogEntries(entries, 'fr') } },
+    { params: { lang: 'english' }, props: { language: 'en' as const, entry: en, translation: fr, posts: getPublishedBlogEntries(entries, 'en') } },
+  ];
+}
+
+const { language, entry, translation, posts } = Astro.props;
+---
+
+<BlogRoute kind="article" {language} {entry} {translation} {posts} preview />

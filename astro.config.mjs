@@ -17,5 +17,5 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/en/404.html/') })],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/en/404.html/') && !page.includes('/review/') })],
 });

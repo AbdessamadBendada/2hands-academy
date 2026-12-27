@@ -8,7 +8,7 @@ import '../styles/blog.css';
 
 type Props =
   | { kind: 'hub'; language: Language; posts: BlogEntry[] }
-  | { kind: 'article'; language: Language; entry: BlogEntry; translation: BlogEntry; posts: BlogEntry[] };
+  | { kind: 'article'; language: Language; entry: BlogEntry; translation: BlogEntry; posts: BlogEntry[]; preview?: boolean };
 
 const props = Astro.props as Props;
 const { language } = props;
@@ -113,6 +113,11 @@ if (props.kind === 'article') {
       ],
     },
   ];
+  if (props.preview) {
+    frPath = '/review/massage-excellence/french/';
+    enPath = '/review/massage-excellence/english/';
+    structuredData = [];
+  }
 }
 ---
 
@@ -135,14 +140,15 @@ if (props.kind === 'article') {
     </main>
   </BaseLayout>
 ) : (
-  <BaseLayout title={props.entry.data.title} description={props.entry.data.description} lang={language} frPath={frPath} enPath={enPath} image={socialImage} socialImageAlt={props.entry.data.heroImageAlt} ogType="article" publishedAt={props.entry.data.publishedAt} updatedAt={props.entry.data.updatedAt} additionalStructuredData={structuredData} feedUrl="/rss.xml">
+  <BaseLayout title={props.entry.data.title} description={props.entry.data.description} lang={language} frPath={frPath} enPath={enPath} image={socialImage} socialImageAlt={props.entry.data.heroImageAlt} ogType="article" publishedAt={props.preview ? undefined : props.entry.data.publishedAt} updatedAt={props.preview ? undefined : props.entry.data.updatedAt} additionalStructuredData={structuredData} feedUrl={props.preview ? undefined : '/rss.xml'} noindex={props.preview}>
     <main id="main-content" class="blog-article"><article>
+      {props.preview && <div class="blog-review-banner" role="note">{isFrench ? 'Aperçu privé · Article en cours de relecture' : 'Private preview · Article under review'}</div>}
       <header class="blog-article-header"><div class="container blog-article-header-inner">
         <nav class="blog-breadcrumbs" aria-label={isFrench ? 'Fil d’Ariane' : 'Breadcrumb'}><a href={routes[language].home}>{articleCopy.home}</a><span aria-hidden="true">/</span><a href={blogRoutes[language]}>{articleCopy.hub}</a></nav>
         <div class="blog-article-heading"><span class="eyebrow">{hubCopy.eyebrow}</span><h1>{props.entry.data.title}</h1><p class="blog-article-excerpt">{props.entry.data.excerpt}</p><div class="blog-article-meta">
           <span>{articleCopy.by} <a href={props.entry.data.authorUrl}>{props.entry.data.author}</a></span>
-          <span>{articleCopy.published} <time datetime={props.entry.data.publishedAt.toISOString()}>{formatDate(props.entry.data.publishedAt)}</time></span>
-          {props.entry.data.updatedAt && <span>{articleCopy.updated} <time datetime={props.entry.data.updatedAt.toISOString()}>{formatDate(props.entry.data.updatedAt)}</time></span>}
+          {!props.preview && <span>{articleCopy.published} <time datetime={props.entry.data.publishedAt.toISOString()}>{formatDate(props.entry.data.publishedAt)}</time></span>}
+          {!props.preview && props.entry.data.updatedAt && <span>{articleCopy.updated} <time datetime={props.entry.data.updatedAt.toISOString()}>{formatDate(props.entry.data.updatedAt)}</time></span>}
         </div></div>
       </div></header>
       <div class="container blog-hero-image"><Image src={props.entry.data.heroImage} alt={props.entry.data.heroImageAlt} widths={[720, 1100, 1500]} sizes="(min-width: 900px) 1200px, 100vw" loading="eager" /></div>

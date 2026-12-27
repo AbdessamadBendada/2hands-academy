@@ -24,6 +24,7 @@
 .blog-card h2 a::after { position: absolute; inset: 0; content: ""; }
 .blog-card-content > p { color: var(--ink-soft); }
 .blog-card .text-link { position: relative; z-index: 1; margin-top: auto; align-self: flex-start; }
+.blog-review-banner { padding: 12px 20px; background: var(--green-deep); color: white; text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .blog-article-header { padding: 28px 0 clamp(30px, 3vw, 44px); }
 .blog-article-header-inner { max-width: 1280px; }
 .blog-breadcrumbs { display: flex; gap: 10px; margin-bottom: clamp(28px, 3vw, 42px); color: var(--ink-soft); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
