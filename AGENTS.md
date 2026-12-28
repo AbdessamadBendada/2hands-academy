@@ -36,7 +36,7 @@ Read `../PROJECT-HANDOFF.md` before making material changes. Outstanding client 
 - `src/data/pages.ts` — bilingual page definitions
 - `src/data/testimonials.ts` — approved testimonial source
 - `src/content.config.ts` — Astro blog collection schema
-- `src/content/blog/` — bilingual blog articles; two published pairs are live
+- `src/content/blog/` — bilingual blog articles; three published pairs are live as of 28 December 2026
 - `src/data/blog.ts` — French and English blog route helpers
 - `src/components/BlogRoute.astro` — shared conditional hub/article renderer
 - `src/pages/conseils/[...slug].astro` and `src/pages/en/insights/[...slug].astro` — draft-safe bilingual routes
@@ -79,8 +79,11 @@ Published pairs:
 | --- | --- | --- |
 | `swedish-vs-deep-tissue-massage` | `/conseils/massage-suedois-ou-deep-tissue/` | `/en/insights/swedish-massage-vs-deep-tissue/` |
 | `consistent-massage-quality-hotel-spa` | `/conseils/qualite-massage-constante-spa-hotelier/` | `/en/insights/consistent-massage-quality-hotel-spa/` |
+| `massage-excellence-hotel-spas` | `/conseils/evaluer-excellence-massage-spa-hotelier/` | `/en/insights/assessing-massage-excellence-hotel-spas/` |
 
 Paired articles are matched by `translationKey`, which drives reciprocal hreflang and language switching. Never publish one language of a pair without setting the counterpart's `translationKey` to match.
+
+The massage-excellence pair was approved by Brooke and published in commit `efd7e2b` on 28 December 2026. It uses Brooke's firsthand assessment criteria and an anonymised thumb-use observation; it does not claim a measured post-intervention outcome. Both assessment service pages link back to the relevant language article. The older `brooke-article-review` branch remains a review artifact, not the production source of truth; share the canonical article URLs from `main` now.
 
 ## Forms and secrets
 
@@ -137,14 +140,18 @@ The controlling internal references are:
 - `../outputs/2hands-blog-topic-validation-2026-10-27.md`
 - `../outputs/blog-content-hub/2Hands_Blog_Content_Hub.xlsx`
 - `../outputs/blog-drafts/01-swedish-vs-deep-tissue-massage-approval-draft.md`
+- `../outputs/2hands-seo-baseline-2026-12-26.md`
+- `../SEO-TODO.md`
 
 The blog remains hospitality-first, but the approved editorial programme now has three connected tracks: hospitality/spa management, massage education/careers and client treatment education. Hospitality supports the primary B2B position; learner and client topics support the Academy. Do not let the latter turn the site into a generic consumer massage blog.
 
-The blog launch checklist is complete and the blog shipped. The content schema, draft-safe bilingual routing, shared templates, article/discovery SEO, conditional navigation/RSS and permanent automated QA are implemented and in production, and two approved bilingual pairs are published. Subsequent work is ordinary editorial publishing against the rules below, not infrastructure build-out.
+The blog launch checklist is complete and the blog shipped. The content schema, draft-safe bilingual routing, shared templates, article/discovery SEO, conditional navigation/RSS and permanent automated QA are implemented and in production, and three approved bilingual pairs are published. Subsequent work is ordinary editorial publishing against the rules below, not infrastructure build-out.
 
-Manual Morocco-oriented French and English SERP validation is complete for the original six hospitality clusters. Exact Morocco volume, difficulty, CPC and Search Console fields are still pending authenticated exports. The 12 newer learner/client topics have not yet received equivalent keyword validation. Before publishing a proposed topic, evaluate cluster volume, intent, difficulty, CPC, existing impressions, competitor quality and likely business value together. Do not reject a commercially important niche topic only because one exact phrase reports zero volume, and do not publish a topic with no demonstrated search or strategic value.
+Manual Morocco-oriented French and English SERP validation is complete for the original six hospitality clusters. Search Console exports and six Keyword Planner CSVs were reviewed on 26 December 2026; see the SEO baseline. The CSVs do not record location or language targeting, so do not call their estimates Morocco-specific until those settings are confirmed. Do not invent keyword difficulty, CPC or conversion rates. The 12 newer learner/client topics have not received equivalent validation. Evaluate search intent, available impressions, competitor quality and business value together. Low reported volume for one exact phrase does not rule out a commercially important B2B topic.
 
-The Swedish-versus-deep-tissue topic has been published in both languages and is no longer pending. The file in `../outputs/blog-drafts/` is the superseded English approval draft; treat it as history, not as the source of truth. The live articles in `src/content/blog/` are authoritative. Future approval drafts follow the same path: collect Brooke's input, then author both languages naturally before publishing.
+The Swedish-versus-deep-tissue and massage-excellence topics have been published in both languages and are no longer pending. The review drafts under `../outputs/` and the `brooke-article-review` branch are historical approval material; the live articles in `src/content/blog/` on `main` are authoritative. Future approval drafts follow the same path: collect Brooke's input, then author both languages naturally before publishing.
+
+Current editorial pace is roughly one strong French/English hospitality article pair per month, based on Brooke's real practice. The next proposed pair compares announced assessment with a mystery visit; obtain Brooke's actual formats, confidentiality boundaries and examples first. Continue improving site SEO, while light outreach books Brooke's preferred in-person property meetings. LinkedIn and Instagram support that work with genuine practitioner content. See `../SEO-TODO.md` and `../outputs/2hands-seo-baseline-2026-12-26.md` for current priorities and measurements. The user confirmed on 26 December that enquiries reach Brooke, but reported only individual enquiries so far and no hotel or other B2B enquiries.
 
 Topics involving Moroccan certification/regulation, earnings, current training prices, pain, medical conditions or lymphatic drainage require current authoritative research and careful claim boundaries. Never infer legal requirements, income figures, clinical outcomes or contraindications from Brooke's anecdotal experience alone.
 
