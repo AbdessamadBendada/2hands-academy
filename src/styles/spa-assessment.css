@@ -35,6 +35,7 @@
 .assessment-split { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: start; gap: 92px; }
 .assessment-intro { color: var(--ink-soft); font-size: 19px; }
 .assessment-large-copy { font-family: "Arima", Georgia, serif; font-size: 34px; line-height: 1.35; }
+.assessment-insight-link { display: inline-flex; margin-top: 22px; }
 
 .assessment-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .assessment-card-grid article { padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }

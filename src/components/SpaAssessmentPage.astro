@@ -25,6 +25,7 @@ const copy = isEnglish ? {
   needEyebrow: 'The need',
   needTitle: 'Management needs more than a general impression.',
   needCopy: 'Guest feedback can reveal that something felt wrong, but rarely explains why. 2Hands examines the treatment itself alongside consultation, pressure, timing, draping, room standards, communication and therapist body mechanics. The result is a useful picture of both individual and team-level patterns.',
+  insightLink: 'Read Brooke’s guide to assessing massage excellence',
   audienceEyebrow: 'Who it is for',
   audienceTitle: 'A focused fit for real hospitality needs.',
   audience: ['A new spa team preparing for opening', 'An established team with uneven treatment consistency', 'A property reviewing standards after guest feedback', 'Management planning targeted training or a menu refresh'],
@@ -67,6 +68,7 @@ const copy = isEnglish ? {
   needEyebrow: 'Le besoin',
   needTitle: 'La direction a besoin de plus qu’une impression générale.',
   needCopy: 'Les commentaires clients indiquent parfois qu’un soin n’a pas répondu aux attentes, sans expliquer pourquoi. 2Hands examine le soin lui-même ainsi que l’accueil, la pression, le rythme, le drapage, la préparation de la cabine, la communication et la mécanique corporelle du praticien.',
+  insightLink: 'Lire le guide de Brooke pour évaluer l’excellence d’un massage',
   audienceEyebrow: 'Pour qui',
   audienceTitle: 'Une réponse ciblée aux besoins réels de l’hospitalité.',
   audience: ['Une nouvelle équipe spa en préparation d’ouverture', 'Une équipe installée dont la qualité varie d’un praticien à l’autre', 'Un établissement qui réagit à des retours clients', 'Une direction qui prépare une formation ciblée ou une évolution de la carte'],
@@ -104,7 +106,7 @@ const copy = isEnglish ? {
 
     <section class="assessment-proof-band"><div class="container assessment-proof-grid">{copy.proof.map(([title, detail]) => <div><strong>{title}</strong><span>{detail}</span></div>)}</div></section>
 
-    <section class="assessment-section"><div class="container assessment-split"><div><span class="eyebrow">{copy.needEyebrow}</span><h2>{copy.needTitle}</h2></div><div><p class="assessment-large-copy">{copy.needCopy}</p></div></div></section>
+    <section class="assessment-section"><div class="container assessment-split"><div><span class="eyebrow">{copy.needEyebrow}</span><h2>{copy.needTitle}</h2></div><div><p class="assessment-large-copy">{copy.needCopy}</p><a class="text-link assessment-insight-link" href={isEnglish ? '/en/insights/assessing-massage-excellence-hotel-spas/' : '/conseils/evaluer-excellence-massage-spa-hotelier/'}>{copy.insightLink}</a></div></div></section>
 
     <section class="assessment-section assessment-soft"><div class="container"><span class="eyebrow">{copy.audienceEyebrow}</span><h2>{copy.audienceTitle}</h2><div class="assessment-card-grid">{copy.audience.map((item, index) => <article><span>0{index + 1}</span><h3>{item}</h3></article>)}</div></div></section>
 
